@@ -1,0 +1,73 @@
+{
+  "name": "@ticketing-server/commo",
+  "version": "0.1.0",
+  "description": "Shared library for the Ticketing Platform microservices",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "jose": "^6.2.18",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "build:watch": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
+    "validate": "npm run check && npm run build",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ticketing-server/ticketing-common.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=24.21.0 <25"
+  },
+  "keywords": [
+    "ticketing",
+    "microservices",
+    "typescript",
+    "express"
+  ],
+  "author": "jpablopachar",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ticketing-server/ticketing-common/issues"
+  },
+  "homepage": "https://github.com/ticketing-server/ticketing-common#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "express": "^5.0.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "peerDependencies": {
+    "express": "^5.0.0",
+    "@types/express": "^5.0.0"
+  }
+}
