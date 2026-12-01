@@ -1,5 +1,5 @@
 {
-  "name": "@ticketing-server/commo",
+  "name": "@ticketing-server/common",
   "version": "0.1.0",
   "description": "Shared library for the Ticketing Platform microservices",
   "main": "./dist/index.js",
